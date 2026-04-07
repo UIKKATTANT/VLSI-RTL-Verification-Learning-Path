@@ -1,0 +1,93 @@
+=============================================================
+TIMING DIAGRAMS: Setup and Hold Time
+=============================================================
+
+--- 1. Normal operation (no violation) ---
+
+CLK    _____|‾‾‾‾‾|_____|‾‾‾‾‾|_____|‾‾‾‾‾|_____
+            ^           ^           ^
+            |           |           |
+DATA   XXXXXXXXXX|‾‾‾‾‾‾‾‾‾‾‾‾|XXXXXXXXXXXXXXXXXX
+                 ^              ^
+                 |-- setup --|  |-- hold --|
+                 (stable before clk)  (stable after clk)
+
+D must be stable for T_su BEFORE the rising clock edge.
+D must remain stable for T_h AFTER the rising clock edge.
+
+
+--- 2. Setup Time Violation ---
+
+CLK    _____|‾‾‾‾‾|_____|‾‾‾‾‾|_____
+                        ^
+DATA   XXXXXXXXXXXXXXXXXXX|‾‾‾‾‾‾‾XX
+                          ^  ^
+                          | setup window violated
+                          |
+                   Data changes TOO CLOSE to clock edge
+                   (less than T_su before edge)
+
+EFFECT: Flip-flop captures metastable value. Output unpredictable.
+FIX:    - Reduce combinational delay (optimize logic)
+        - Reduce clock frequency (increase T_clk)
+        - Add pipeline register to break the path
+
+
+--- 3. Hold Time Violation ---
+
+CLK    _____|‾‾‾‾‾|_____
+                  ^
+DATA   ‾‾‾‾‾‾‾‾‾‾|XXXXXXXX
+                  ^
+                  Data changes IMMEDIATELY after clock edge
+                  (less than T_h after edge)
+
+EFFECT: Flip-flop captures metastable value due to data changing
+        too fast after the clock edge.
+FIX:    - Add buffer (delay element) on data path
+        - Never fix by slowing clock (hold is independent of freq)
+
+
+--- 4. Clock-to-Q Propagation ---
+
+CLK    _____|‾‾‾‾‾|_____
+                  ^
+Q (before edge)   OLD_VALUE
+Q (after edge)    ‾‾‾‾‾‾‾‾‾‾|‾‾‾NEW_VALUE‾‾‾
+                             ^
+                             |--- T_cq ---|
+                   Q is not valid until T_cq after the clock edge.
+
+
+--- 5. Complete Timing Budget for One Stage ---
+
+Launch FF               Capture FF
+    |                       |
+    |  T_clk                |
+    |<--------------------->|
+    |                       |
+    | T_cq  T_comb   T_su   |
+    |------>|------->|------>|
+    CLK_L   DATA     SETUP  CLK_C
+
+Setup check: T_comb < T_clk - T_cq - T_su
+Hold  check: T_comb > T_h - T_cq
+
+
+--- 6. Clock Skew Effect on Setup ---
+
+Without skew:
+CLK_FF1  _____|‾‾‾‾‾|_____
+CLK_FF2  _____|‾‾‾‾‾|_____
+              ^     ^
+              launch capture (same edge)
+
+With positive skew (FF2 clock delayed by skew):
+CLK_FF1  _____|‾‾‾‾‾|_____
+CLK_FF2  _________|‾‾‾‾‾|___
+                  ^
+                  FF2 captures later -> MORE time for data to arrive
+                  Effective: T_setup_check += skew (HELPS setup)
+                  But:       T_hold_check  -= skew (HURTS hold)
+
+=============================================================
