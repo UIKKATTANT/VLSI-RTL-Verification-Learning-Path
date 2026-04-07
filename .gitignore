@@ -1,0 +1,49 @@
+# Icarus Verilog simulation outputs
+*.vvp
+*.vcd
+sim_out
+a.out
+
+# Verilator artifacts
+obj_dir/
+*.o
+*.a
+*.d
+*.cpp
+Makefile
+
+# ModelSim / Questa
+work/
+*.wlf
+transcript
+vsim.wlf
+modelsim.ini
+
+# VCS
+simv
+simv.daidir/
+csrc/
+ucli.key
+vc_hdrs.h
+
+# Xcelium
+xcelium.d/
+*.shm/
+
+# GTKWave save files
+*.gtkw
+
+# Editor artifacts
+*.swp
+*.swo
+*~
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Compiled Python (if any scripts)
+__pycache__/
+*.pyc
