@@ -48,8 +48,8 @@ VLSI-RTL-Verification-Learning-Path/
 
 | Week | Topic | Status |
 |------|-------|--------|
-| 1-2  | Digital Fundamentals (Combinational, Sequential, FSM, Timing) | ✅ Complete |
-| 2-5  | Verilog RTL Design (Module Instantiation, FSM coding, Testbenches) | 🔨 In Progress |
+| 1-2  | Digital Fundamentals (Combinational, Sequential, FSM, Timing) | In progress |
+| 2-5  | Verilog RTL Design (Module Instantiation, FSM coding, Testbenches) | Skeleton |
 | 3-4  | Timing Concepts (STA, setup/hold, skew, CDC) | 📋 Skeleton |
 | 4-6  | Interview Preparation (Logic Q&A, design problems) | 📋 Skeleton |
 | 7-12 | Verification & UVM (SV, UVM architecture, projects) | 📋 Skeleton |
